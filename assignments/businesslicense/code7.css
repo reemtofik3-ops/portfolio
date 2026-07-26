@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.license-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    padding-top: 0;
+    background-color: white;
+    width: 95%;
+    height: 150px;
+    margin: auto;
+    text-align: center;
+    border-bottom: 2px solid black;
+}
+.logo-1 img {
+    margin-top: 20px;
+    width: 125px;
+    height: 125px;
+    margin-left: 20px;
+}
+header h3 {
+    margin: 0;
+    font-size: 35px;
+    font-weight: bold;
+    font-family: "nyala", serif;
+}
+header h3 span {
+    display: block; /* forces a new line */
+    font-size: 35px;
+    font-family: "nyala", serif;
+    font-weight: bold;
+}
+.logo-2 img {
+    margin-top: 20px;
+    width: 125px;
+    height: 125px;
+    margin-right: 20px;
+}
+.license-info-section {
+    margin-top: 20px;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+}
+.photo-section {
+    margin-top: 300px;
+    width: 180px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.photo-box {
+    width: 180px;
+    height: 175px;
+    border: 2px solid black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.photo-section figcaption {
+    font-size: 35px;
+    font-family: "nyala", serif;
+}
+.photo-section input[type="file"] {
+    margin-top: 15px;
+    margin-left: 80px;
+}
+.license-info {
+    width: 40%;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: 100px;
+}
+.license-info .form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.license-info label {
+    width: 170px;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-weight: bold;
+    font-family: "nyala", serif;
+}
+.license-info label span {
+    margin-top: 5px;
+    font-family: "nyala", serif;
+    font-weight: normal;
+    font-size: 18px;
+}
+.license-info input {
+    border: none;
+    border-bottom: 2px solid black;
+    outline: none;
+    background: transparent;
+    width: 250px;
+}
+.license-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 180px;
+    font-size: 30px;
+    font-weight: bold;
+    font-family: "nyala", serif;
+    margin-top: 20px;
+}
+.license-subtitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 90px; 
+    border-bottom: 2px solid black;
+    width: 95%;
+    margin: auto;
+}
+.license-subtitle h4 {
+    margin: 0;
+    font-weight: bold;
+    font-family: "nyala", serif;
+    font-size: 20px;
+    text-align: center;
+    line-height: 1.3;
+}
+.main {
+    width: 95%;
+    margin: auto;
+    background-color: white;
+    margin-top: 5px;
+}
+.main .form-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom:20px;
+}
+.main label {
+    width: 240px;
+    font-family: "Nyala", serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+.amharic, .english {
+    width: 48%;
+}
+.amharic p, .english p {
+    margin-bottom: 5px;
+    margin-top: 5px;
+    font-family: "Nyala", serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+.amharic input, .english input {
+    border: none;
+    border-bottom: 1.5px solid black;
+    outline: none;
+    width: 250px;
+}
+.address-row {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.field {
+    margin-top: 10px;
+}
+.field input {
+    border: none;
+    border-bottom: 1.5px solid black;
+    outline: none;
+    width: 170px;
+}
+textarea {
+    flex: 1;
+    border: 1.5px solid black;
+    outline: none;
+    background: transparent;
+    margin-left: 20px;
+}
+textarea + hr {
+    margin-top: 5px;
+    border: none;
+    border-top: 2px solid black;
+}
+.date-info {
+    margin-top: 15px;
+}
+.date-info label {
+    margin-right: 10px;
+    font-family: "Nyala", serif;
+}
+.date-info input {
+    border: none;
+    border-bottom: 1.5px solid black;
+    outline: none;
+    width: 150px;
+}
+.footer {
+    margin-top: 20px;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+}
+.footer .official-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: left;
+    font-family: "Nyala", serif;
+    font-size: 18px;
+    font-weight: bold;
+    gap: 10px;
+}
+.official {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+.signature {
+    display: flex;
+    align-items: center;
+    gap: 85px; 
+}
+.footer .official-info input {
+    border: none;
+    border-bottom: 1.5px solid black;
+    outline: none;
+    width: 150px;
+}
+.notes pre {
+    margin-top: 100px;
+    font-family: "Nyala", serif;
+    font-size: 18px;
+}
+button {
+    display: block;
+    margin: 30px 0 30px 950px;
+    padding: 10px 30px;
+    font-size: 18px;
+    font-family: "Nyala", serif;
+    font-weight: normal;
+    background-color: white;
+    border: 1px solid black;
+    cursor: pointer;
+}

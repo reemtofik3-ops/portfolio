@@ -1,0 +1,327 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "AI Research",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Sub-Topic"
+            },
+            {
+              "fieldLabel": "Describtion "
+            },
+            {
+              "fieldLabel": "reviewer_email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        32,
+        -64
+      ],
+      "id": "7ab702b8-7c94-4c33-9170-d7f37b903953",
+      "name": "On form submission",
+      "webhookId": "1dd7c97a-0b95-435e-86e6-6489ec8371c9"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": []
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "=Research the Title: {{ $json.Title }} SubTobic:{{ $json['Sub-Topic'] }} \ncontext:{{ $json['Describtion '] }}\nprovide structured information,Key points, and useful references"
+            },
+            {
+              "name": "search_depth",
+              "value": "advanced"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        256,
+        -64
+      ],
+      "id": "49cf9fc4-2240-4cef-9a5d-d013373672c6",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Title:{{ $json.results[0].title }}\n{{ $('On form submission').item.json.Title }}\n\nSubtopics:\n{{ $('On form submission').item.json['Sub-Topic'] }}\n\nDescription:\n{{ $('On form submission').item.json['Describtion '] }}\n\nHere is raw research data from Tavily:\n{{ JSON.stringify($json) }}\n\nUsing the research above, write a clean, well-structured HTML research report.\n\nRequirements:\n- Output ONLY raw HTML, no markdown code fences, no explanation text before or after\n- Start with an <h1> title matching the topic\n- Follow with a short <p> intro paragraph (2-3 sentences)\n- Add an <h2> section for each subtopic, with content in <ul><li> bullet points\n- End with an <h2>Conclusion</h2> and a short summary paragraph\n- If the research data contains source URLs, add an <h2>References</h2> section listing them as <a> links"
+            },
+            {
+              "role": "system",
+              "content": "You are a professional research writer.\nGenerate a clean HTML research report.\nReturn ONLY HTML — no markdown, no code fences like ```html, no explanations before or after.\nInclude: Title, Introduction, Sections, Bullet points, Conclusion, References."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        -64
+      ],
+      "id": "93c082f2-37ca-41af-8bb1-111a5ffd3b40",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "9P3O5Xa8c4TpYBAh",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.reviewer_email }}",
+        "subject": "=Research Draft [REQ-1234]:}{{ $json.output[0].content[0].text }}",
+        "message": "=<p><strong>Review Instructions:</strong></p> <ul> <li>To approve this research, reply with: <code>APPROVED</code></li> <li>To request changes, reply starting with: <code>FEEDBACK:</code> and then your comments.</li> </ul> <hr /> {{ $json.output[0].content[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        -64
+      ],
+      "id": "991cb284-883a-45b4-9c95-f38bb0ff0170",
+      "name": "Send a message",
+      "webhookId": "bf98f949-39b9-4885-a664-afb8b7babe44"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DXJOGfwQl6rOnuBIxa0ItuQry6hNh7PNyiHd44bA_b8",
+          "mode": "list",
+          "cachedResultName": "AI RESEARCH",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DXJOGfwQl6rOnuBIxa0ItuQry6hNh7PNyiHd44bA_b8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DXJOGfwQl6rOnuBIxa0ItuQry6hNh7PNyiHd44bA_b8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Topic": "={{ $('On form submission').item.json.Title }}",
+            "Subtopics": "={{ $('On form submission').item.json['Sub-Topic'] }}",
+            "Description": "={{ $('On form submission').item.json['Describtion '] }}",
+            "Reviewer email": "={{ $('On form submission').item.json.reviewer_email }}",
+            "Status": "=Pending",
+            "threadId": "={{ $json.id }}",
+            "reportHtml": "= {{ $('Message a model').item.json.output[0].content[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "threadId",
+              "displayName": "threadId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Subtopics",
+              "displayName": "Subtopics",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reviewer email",
+              "displayName": "Reviewer email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Drive link",
+              "displayName": "Drive link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Revision cycle",
+              "displayName": "Revision cycle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reportHtml",
+              "displayName": "reportHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "feedback",
+              "displayName": "feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1056,
+        -64
+      ],
+      "id": "7a48502b-bdb3-4c4a-9410-8cadbf073178",
+      "name": "Append row in sheet1"
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": null
+}

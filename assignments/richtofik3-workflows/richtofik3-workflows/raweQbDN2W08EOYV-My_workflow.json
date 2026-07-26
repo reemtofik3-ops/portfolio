@@ -1,0 +1,1013 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s",
+          "mode": "list",
+          "cachedResultName": "AI research",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.threadId }}",
+            "Topic": "={{ $('On form submission1').item.json['Main Research Topic'] }}",
+            "Subtopic": "={{ $('On form submission1').item.json.Subtopic }}",
+            "Description": "={{ $('On form submission1').item.json['Short Description / Context '] }}",
+            "Email": "={{ $('On form submission1').item.json.Email }}",
+            "Status": "Pending",
+            "Report HTML": "={{ $('Message a model2').item.json.output[0].content[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subtopic",
+              "displayName": "Subtopic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Report HTML",
+              "displayName": "Report HTML",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        288
+      ],
+      "id": "935acfb1-fbae-421c-9d68-dc3a374fce45",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrirObcMBwFtxawd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission1').item.json.Email }}",
+        "subject": "={{ $('On form submission1').item.json['Main Research Topic'] }}",
+        "message": "=<p><strong>Review Instructions:</strong></p> <ul> <li>To approve this research, reply with: <code>APPROVED</code></li> <li>To request changes, reply starting with: <code>FEEDBACK:</code> and then your comments.</li> </ul> <hr /> {{ $json.output[0].content[0].text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        288
+      ],
+      "id": "f0d22e64-8a47-4976-af6b-f9734a0475c1",
+      "name": "Send a message1",
+      "webhookId": "80258806-d2fb-44fa-a4b7-d4a7184bf292",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8sPiTStFZkl6uAMv",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are a professional research assistant.\n\nTopic:\n{{ $('On form submission1').item.json['Main Research Topic'] }}\n\nSubtopics:\n{{ $('On form submission1').item.json.Subtopic }}\n\nDescription:\n{{ $('On form submission1').item.json['Short Description / Context '] }}\n\nResearch Data:\n{{ $json.answer }}\n\nCreate a structured HTML research report.\n\nRequirements:\n- Use <h1> for title\n- Use <h2> for sections\n- Use bullet points where appropriate\n- Include a conclusion\n- Return HTML only"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        -304,
+        288
+      ],
+      "id": "6c158133-5c7f-4988-a1ca-62df3a848086",
+      "name": "Message a model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "gQtkHFWeMRfy0Gpr",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"api_key\": \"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\",\n\"query\": \"Main Research Topic: {{ $json['Main Research Topic'] }}. Subtopic: {{ $json['Subtopic'] }}. Short Description / Context: {{ $json['Short Description / Context '] }}\",\n  \"search_depth\": \"advanced\",\n  \"search_depth\": \"advanced\",\n  \"include_answer\": true,\n  \"max_results\": 5\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -464,
+        288
+      ],
+      "id": "d3db281c-1f29-4057-90f8-1a21e8723bda",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "formTitle": "AI Research Pipeline",
+        "formDescription": "Submit a research request by providing a topic, optional subtopics, and any additional context. The system will automatically gather information, generate a structured research report, and send it for review. Once approved, the final report will be converted to PDF, stored in Google Drive, and shared via email.\n",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Main Research Topic",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Subtopic"
+            },
+            {
+              "fieldLabel": "Short Description / Context ",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -656,
+        288
+      ],
+      "id": "c7f58081-40cf-423f-bc43-59380774907a",
+      "name": "On form submission1",
+      "webhookId": "a46e8af2-9be9-42bc-867f-4a0b833abd47"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -640,
+        592
+      ],
+      "id": "fc79bdc3-90f6-457f-9a6c-bb0b444001b6",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8sPiTStFZkl6uAMv",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "602c0a45-07cd-407d-8d62-bf274f2039f3",
+              "leftValue": "={{$json.snippet.trim().toUpperCase().startsWith('APPROVED')}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -432,
+        592
+      ],
+      "id": "327bb0d9-3492-4a13-bbbf-bc6e43cd013c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s",
+          "mode": "list",
+          "cachedResultName": "AI research",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $json.threadId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        496
+      ],
+      "id": "1d058be2-e84a-42cd-8df4-d5e60fec8bda",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrirObcMBwFtxawd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentTemplateId": "=BFB53BA6-2996-4BC3-A8CA-76FD64CB1B0C",
+        "payload": "={{\n  {\n    \"Topic\": $(\"Get row(s) in sheet\").item.json.Topic,\n    \"subtopics\": $(\"Get row(s) in sheet\").item.json.Subtopics,\n    \"description\": $(\"Get row(s) in sheet\").item.json.Description,\n    \"Report\": $(\"Get row(s) in sheet\").item.json['Report HTML']\n  }\n}}"
+      },
+      "type": "n8n-nodes-pdfmonkey.pdfMonkey",
+      "typeVersion": 1,
+      "position": [
+        32,
+        496
+      ],
+      "id": "6ce5117c-62a0-485b-b06d-1da9969a98f5",
+      "name": "PDFMonkey",
+      "credentials": {
+        "pdfMonkeyApi": {
+          "id": "bsTRNV0qNfU0lSEi",
+          "name": "PDFMonkey account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "downloadFile",
+        "documentId": "={{ $json.document_card.id }}"
+      },
+      "type": "n8n-nodes-pdfmonkey.pdfMonkey",
+      "typeVersion": 1,
+      "position": [
+        240,
+        496
+      ],
+      "id": "f9bf5755-0a8f-4b95-afec-1e09788c5a32",
+      "name": "PDFMonkey1",
+      "credentials": {
+        "pdfMonkeyApi": {
+          "id": "bsTRNV0qNfU0lSEi",
+          "name": "PDFMonkey account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Get row(s) in sheet').item.json.Topic }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        448,
+        496
+      ],
+      "id": "f2298b5c-978e-43f6-a9b5-9daf405e2f13",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "StavMBUbsRaWTa06",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s",
+          "mode": "list",
+          "cachedResultName": "AI research",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1686425193,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit#gid=1686425193"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "TimeStamp": "={{ $now.setZone('Africa/Addis_Ababa').toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "Topic": "={{ $('Get row(s) in sheet').item.json.Topic }}",
+            "Subtopic": "={{ $('Get row(s) in sheet').item.json.Subtopic }}",
+            "Description": "={{ $('Get row(s) in sheet').item.json.Description }}",
+            "Email": "={{ $('Get row(s) in sheet').item.json.Email }}",
+            "Drive Link": "={{ $json.webViewLink }}",
+            "Status": "Completed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "TimeStamp",
+              "displayName": "TimeStamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Subtopic",
+              "displayName": "Subtopic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Drive Link",
+              "displayName": "Drive Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        656,
+        496
+      ],
+      "id": "c0970e14-b5cd-4785-8cef-e23368f9e9ab",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrirObcMBwFtxawd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2786dad2-a3b8-4650-8c21-56df7eecf3b9",
+              "name": "Feedback",
+              "value": "={{ $json.snippet.replace(/^FEEDBACK:\\s*/i, '').split(/\\s+On\\s+\\w+,\\s+\\w+\\s+\\d+/)[0].trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        752
+      ],
+      "id": "d79e9338-4e87-441d-9cf4-2e3d97d11127",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s",
+          "mode": "list",
+          "cachedResultName": "AI research",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $('Gmail Trigger').item.json.threadId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        752
+      ],
+      "id": "602d1a66-6384-400a-ad7b-70108f83e61b",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrirObcMBwFtxawd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Here is an existing research report in HTML and feedback from a human reviewer.\n\nTopic:{{ $json.Topic }}\nSubtopics: {{ $json.Subtopic }}\nDescription: {{ $json.Description }}\n\nExisting Report (HTML):\n{{ $json['Report HTML'] }}\n\nReviewer Feedback:\n{{ $('Edit Fields').item.json.Feedback }}\n\nPlease revise and improve the HTML report based on the feedback. Return HTML only."
+            },
+            {
+              "role": "system",
+              "content": "You are a research report editor. You revise existing HTML research reports based on reviewer feedback. Always return valid HTML only — no explanations, no markdown code fences, no commentary outside the HTML itself."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        752
+      ],
+      "id": "e25f8b47-ac04-4cce-96fe-97d930c5fb92",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "gQtkHFWeMRfy0Gpr",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s",
+          "mode": "list",
+          "cachedResultName": "AI research",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15cx4sgBc1kA-OxZlrq7fZHJHWmb5JKoztXqgUa9Bs8s/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Get row(s) in sheet1').item.json.ID }}",
+            "Status": "={{ $('Get row(s) in sheet1').item.json.Status }}",
+            "Report HTML": "={{ $json.output[0].content[0].text }}",
+            "Feedback": "={{ $('Edit Fields').item.json.Feedback }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Subtopic",
+              "displayName": "Subtopic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Report HTML",
+              "displayName": "Report HTML",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        752
+      ],
+      "id": "1176f5bd-d037-442a-8e6a-c6e62ff95315",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrirObcMBwFtxawd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $json.ID }}",
+        "message": "={{ $json['Report HTML'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        752
+      ],
+      "id": "282148a5-2ec2-43e1-bf3d-73682675b0e7",
+      "name": "Reply to a message",
+      "webhookId": "89d5413b-7e36-4b4e-a6d1-f2566a23d93a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8sPiTStFZkl6uAMv",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Get row(s) in sheet').item.json.ID }}",
+        "message": "=<p>Your research report is complete ✅</p> <p><strong>Topic:</strong> {{ $('Get row(s) in sheet').item.json.Topic }}</p> <p>You can view the final PDF here:</p> <p><a href=\"{{ $('Upload file').item.json.webViewLink }}\">{{ $('Upload file').item.json.webViewLink }}</a></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        496
+      ],
+      "id": "fbf0c965-aa73-4055-b244-55d40b4192ea",
+      "name": "Reply to a message1",
+      "webhookId": "d20299b3-62aa-45de-8f66-6222ea65c7f0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8sPiTStFZkl6uAMv",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "PDFMonkey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDFMonkey": {
+      "main": [
+        [
+          {
+            "node": "PDFMonkey1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDFMonkey1": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "staticData": {
+    "node:Gmail Trigger": {
+      "Gmail Trigger": {
+        "lastTimeChecked": 1782386866
+      }
+    }
+  },
+  "pinData": {},
+  "triggerCount": 2,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

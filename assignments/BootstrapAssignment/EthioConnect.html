@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EthioConnect is Ethiopia's #1 tech network connecting developers, designers, and innovators.">
+    <title>EthioConnect</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Premium Custom Styles -->
+    <style>
+        body {
+            font-family: 'Outfit', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        html {
+            scroll-padding-top: 80px;
+            scroll-behavior: smooth;
+        }
+
+        /* PREMIUM PALETTE & UTILITIES */
+        :root {
+            --primary: #10b981; /* Premium Emerald */
+            --primary-hover: #059669;
+            --accent: #f59e0b; /* Amber Gold */
+            --card-bg-light: #ffffff;
+            --card-bg-dark: #1e293b;
+        }
+
+        /* NAVBAR GLASSMORPHISM */
+        .navbar {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            padding: 16px 0;
+        }
+        
+        [data-bs-theme="light"] .navbar {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        [data-bs-theme="dark"] .navbar {
+            background-color: rgba(11, 15, 23, 0.85) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 4px;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            padding: 160px 0 120px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0c1524 0%, #08120d 100%);
+            color: white;
+        }
+        
+        [data-bs-theme="light"] .hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+        }
+
+        /* Glowing background shapes */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            bottom: -150px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            background: linear-gradient(to right, #ffffff 30%, #a7f3d0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        [data-bs-theme="light"] .hero h1 {
+            background: linear-gradient(to right, #0f172a 40%, #047857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-lead {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.85;
+        }
+
+        [data-bs-theme="dark"] .hero-lead {
+            color: #cbd5e1;
+        }
+
+        [data-bs-theme="light"] .hero-lead {
+            color: #475569;
+        }
+
+        /* BUTTON OVERRIDES */
+        .btn-success {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            padding: 10px 24px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-success:hover {
+            background-color: var(--primary-hover) !important;
+            border-color: var(--primary-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover) !important;
+            border-color: var(--primary-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-outline-light {
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-outline-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        /* FEATURE CARDS */
+        .feature-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: var(--card-bg-light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .feature-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon-wrapper {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* STATS SECTION */
+        .stats {
+            background-color: #080c14;
+            color: white;
+            padding: 60px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        [data-bs-theme="light"] .stats {
+            background-color: #ffffff;
+            color: #0f172a;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* TEAM CARDS */
+        .team-card {
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: var(--card-bg-light);
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .team-img-container {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-img-container {
+            transform: rotate(10deg) scale(1.05);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--card-bg-light);
+        }
+
+        /* PRICING CARDS */
+        .pricing-card {
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: var(--card-bg-light);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .pricing-card.pro {
+            background: linear-gradient(135deg, #091a11 0%, #03080e 100%);
+            color: white;
+            border: 2px solid var(--primary) !important;
+        }
+
+        [data-bs-theme="light"] .pricing-card.pro {
+            background: linear-gradient(135deg, #0d2b1b 0%, #0b1524 100%);
+        }
+
+        .text-success-light {
+            color: #4ade80 !important;
+        }
+
+        .text-muted-light {
+            color: #94a3b8 !important;
+        }
+
+        /* FAQ ACCORDION */
+        .accordion-item {
+            border-radius: 14px !important;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.06) !important;
+            overflow: hidden;
+            background-color: var(--card-bg-light);
+        }
+
+        .accordion-button {
+            padding: 20px 24px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(16, 185, 129, 0.08) !important;
+            color: var(--primary) !important;
+            box-shadow: none !important;
+        }
+
+        /* CONTACT FORM */
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 18px;
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        /* SOCIAL LINKS */
+        .footer-link {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-link {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* DARK MODE OVERRIDES */
+        [data-bs-theme="dark"] body {
+            background-color: #0b0f17;
+            color: #f8fafc;
+        }
+
+        [data-bs-theme="dark"] .bg-light {
+            background-color: #111827 !important;
+        }
+
+        [data-bs-theme="dark"] .card,
+        [data-bs-theme="dark"] .accordion-item {
+            background-color: #1e293b;
+            border-color: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        [data-bs-theme="dark"] .team-img {
+            border-color: #1e293b;
+        }
+
+        [data-bs-theme="dark"] .form-control,
+        [data-bs-theme="dark"] .form-select {
+            background-color: #1e293b;
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+        }
+
+        [data-bs-theme="dark"] .form-control:focus,
+        [data-bs-theme="dark"] .form-select:focus {
+            background-color: #1e293b;
+            border-color: var(--primary);
+        }
+
+        [data-bs-theme="dark"] .accordion-button {
+            background-color: #1e293b;
+            color: #f8fafc;
+        }
+        
+        [data-bs-theme="dark"] .team-card .btn-outline-secondary {
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+        
+        [data-bs-theme="dark"] .team-card .btn-outline-secondary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            <span>🇪🇹 EthioConnect</span>
+        </a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="btn btn-success ms-lg-3">Join</a>
+
+            <!-- DARK MODE TOGGLE -->
+            <button id="themeToggle" class="btn btn-outline-success ms-3 px-3">
+                <i class="bi bi-moon-fill me-1"></i> Dark Mode
+            </button>
+
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero text-center d-flex align-items-center">
+    <div class="container">
+
+        <span class="text-uppercase text-success fw-bold tracking-wider fs-6 mb-2 d-block">
+            Ethiopia's #1 Tech Network
+        </span>
+
+        <h1 class="display-3 fw-bold mt-3">
+            Connecting Minds<br class="d-none d-md-inline"> Across Ethiopia
+        </h1>
+
+        <p class="hero-lead mt-3">
+            Join Ethiopia’s fastest growing tech community. Connect with top talent, discover career opportunities, and collaborate on groundbreaking ideas.
+        </p>
+
+        <div class="d-grid d-md-flex gap-3 justify-content-center mt-4">
+            <a href="#pricing" class="btn btn-primary btn-lg">Get Started</a>
+            <a href="#contact" class="btn btn-outline-light btn-lg">Watch Demo</a>
+        </div>
+
+        <div class="row mt-5 pt-4 border-top hero-border-opacity justify-content-center">
+            <div class="col-4 col-md-3">
+                <h4 class="fw-bold mb-1">2,400+</h4>
+                <p class="text-muted mb-0 small text-uppercase tracking-wider">Members</p>
+            </div>
+            <div class="col-4 col-md-3 border-start border-end hero-border-opacity">
+                <h4 class="fw-bold mb-1">120+</h4>
+                <p class="text-muted mb-0 small text-uppercase tracking-wider">Companies</p>
+            </div>
+            <div class="col-4 col-md-3">
+                <h4 class="fw-bold mb-1">50+</h4>
+                <p class="text-muted mb-0 small text-uppercase tracking-wider">Events</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-5 bg-light">
+    <div class="container text-center">
+
+        <h2 class="fw-bold">Why EthioConnect?</h2>
+        <p class="text-muted mb-5">Everything you need to grow your tech career and build products</p>
+
+        <div class="row g-4 text-start">
+
+            <!-- Card 1: Jobs -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                    <div class="feature-icon-wrapper mb-3">
+                        <i class="bi bi-briefcase feature-icon"></i>
+                    </div>
+                    <h5 class="fw-bold">Tech Jobs</h5>
+                    <p class="text-muted small mb-0">Discover tech opportunities across Ethiopia with leading startups and enterprise tech companies.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Networking -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                    <div class="feature-icon-wrapper mb-3">
+                        <i class="bi bi-people feature-icon"></i>
+                    </div>
+                    <h5 class="fw-bold">Networking</h5>
+                    <p class="text-muted small mb-0">Meet developers, designers, and innovators to share ideas and expand your local tech connections.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Startups -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                    <div class="feature-icon-wrapper mb-3">
+                        <i class="bi bi-rocket-takeoff feature-icon"></i>
+                    </div>
+                    <h5 class="fw-bold">Startup Hub</h5>
+                    <p class="text-muted small mb-0">Launch, recruit, and scale your technology startup within a supportive ecosystem built for growth.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Learning -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                    <div class="feature-icon-wrapper mb-3">
+                        <i class="bi bi-book feature-icon"></i>
+                    </div>
+                    <h5 class="fw-bold">Curated Learning</h5>
+                    <p class="text-muted small mb-0">Access top tutorials, participate in bootcamps, and enjoy peer-to-peer programming workshops.</p>
+                </div>
+            </div>
+
+            <!-- Card 5: Mentorship -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                    <div class="feature-icon-wrapper mb-3">
+                        <i class="bi bi-person-check feature-icon"></i>
+                    </div>
+                    <h5 class="fw-bold">Mentorship</h5>
+                    <p class="text-muted small mb-0">Get matched with experienced technology mentors who will accelerate your career development.</p>
+                </div>
+            </div>
+
+            <!-- Card 6: Community -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card feature-card h-100 border-0 shadow-sm p-4">
+                    <div class="feature-icon-wrapper mb-3">
+                        <i class="bi bi-globe feature-icon"></i>
+                    </div>
+                    <h5 class="fw-bold">Vibrant Community</h5>
+                    <p class="text-muted small mb-0">Attend tech meetups, listen to panels, and join code hackathons across Ethiopian cities.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats py-5 text-center">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">2,400+</div>
+                <p class="text-uppercase small tracking-wider opacity-75 mb-0">Members Joined</p>
+            </div>
+
+            <div class="col-6 col-md-3 stat-border-md-start">
+                <div class="stat-number">120+</div>
+                <p class="text-uppercase small tracking-wider opacity-75 mb-0">Partner Companies</p>
+            </div>
+
+            <div class="col-6 col-md-3 stat-border-md-start">
+                <div class="stat-number">30+</div>
+                <p class="text-uppercase small tracking-wider opacity-75 mb-0">Cities Covered</p>
+            </div>
+
+            <div class="col-6 col-md-3 stat-border-md-start">
+                <div class="stat-number">50+</div>
+                <p class="text-uppercase small tracking-wider opacity-75 mb-0">Events Held</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-2">Meet Our Team</h2>
+        <p class="text-muted mb-5">The passionate creators building the future of EthioConnect</p>
+
+        <div class="row g-4">
+
+            <!-- Meron -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card team-card border-0 shadow-sm p-4 h-100">
+                    <div class="team-img-container mb-3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHRcLJ7akBQaT4o_FJNBXoT-iwCbmIS2yQAjCQPvgpoQ&s=10" class="team-img" alt="Meron Tadesse">
+                    </div>
+                    <h5 class="fw-bold mb-1">Meron Tadesse</h5>
+                    <p class="text-success small fw-semibold mb-3">Lead Developer</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samuel -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card team-card border-0 shadow-sm p-4 h-100">
+                    <div class="team-img-container mb-3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT23DRqe8hLywFiIwwh9FuyMwBegeNgxKnc4mDwuqaSYw&s=10" class="team-img" alt="Samuel Bekele">
+                    </div>
+                    <h5 class="fw-bold mb-1">Samuel Bekele</h5>
+                    <p class="text-success small fw-semibold mb-3">UI/UX Designer</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hana -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card team-card border-0 shadow-sm p-4 h-100">
+                    <div class="team-img-container mb-3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBNB2WDxeeF176xKdRjn2NXdBUmnTSJK-HrMczEV3nhA&s=10" class="team-img" alt="Hana Alemu">
+                    </div>
+                    <h5 class="fw-bold mb-1">Hana Alemu</h5>
+                    <p class="text-success small fw-semibold mb-3">Product Manager</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dawit -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card team-card border-0 shadow-sm p-4 h-100">
+                    <div class="team-img-container mb-3">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLuKiH0B9YnqCbmV3V0b0zHv3A4j7P1fT4IHaC_oAsaA&s=10" class="team-img" alt="Dawit Tesfaye">
+                    </div>
+                    <h5 class="fw-bold mb-1">Dawit Tesfaye</h5>
+                    <p class="text-success small fw-semibold mb-3">Founder</p>
+                    <div class="d-flex justify-content-center gap-2 mt-auto">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-2">Simple, Transparent Pricing</h2>
+        <p class="text-muted mb-5">Choose the plan that suits your networking needs</p>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Free -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card pricing-card border-0 shadow-sm p-4 h-100 d-flex flex-column text-start">
+                    <h5 class="text-muted text-uppercase tracking-wider small mb-3">Free Plan</h5>
+                    <div class="d-flex align-items-baseline mb-4">
+                        <span class="display-5 fw-bold">0 ETB</span>
+                        <span class="text-muted ms-2">/ month</span>
+                    </div>
+                    <ul class="list-unstyled mb-4 text-start flex-grow-1">
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Join the tech network</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Create personal profile</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Browse jobs and events</li>
+                        <li class="mb-3 text-muted opacity-50"><i class="bi bi-x-circle-fill text-danger me-2"></i> Direct message with mentors</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-success w-100 mt-auto py-2">Join Free</a>
+                </div>
+            </div>
+
+            <!-- Pro -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card pricing-card pro border-0 shadow-sm p-4 h-100 d-flex flex-column text-start position-relative overflow-hidden">
+                    <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Most Popular</span>
+                    <h5 class="text-success-light text-uppercase tracking-wider small mb-3">Pro Plan</h5>
+                    <div class="d-flex align-items-baseline mb-4">
+                        <span class="display-5 fw-bold text-white">299 ETB</span>
+                        <span class="text-muted-light ms-2">/ month</span>
+                    </div>
+                    <ul class="list-unstyled mb-4 text-start flex-grow-1">
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Everything in Free</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Priority job placement</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Direct message with mentors</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-warning me-2"></i> Exclusive masterclasses</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-success w-100 mt-auto py-2">Upgrade to Pro</a>
+                </div>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card pricing-card border-0 shadow-sm p-4 h-100 d-flex flex-column text-start">
+                    <h5 class="text-muted text-uppercase tracking-wider small mb-3">Enterprise</h5>
+                    <div class="d-flex align-items-baseline mb-4">
+                        <span class="display-5 fw-bold">Custom</span>
+                    </div>
+                    <ul class="list-unstyled mb-4 text-start flex-grow-1">
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Unlimited seat licenses</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Tailored hiring dashboards</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Dedicated account manager</li>
+                        <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i> Sponsored event placement</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-dark w-100 mt-auto py-2">Contact Sales</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+
+                <h2 class="text-center fw-bold mb-2">Frequently Asked Questions</h2>
+                <p class="text-muted text-center mb-5">Have queries? We have answers</p>
+
+                <div class="accordion" id="ethioAccordion">
+
+                    <!-- Item 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq1"
+                                    aria-expanded="true"
+                                    aria-controls="faq1">
+                                What is EthioConnect?
+                            </button>
+                        </h2>
+                        <div id="faq1"
+                             class="accordion-collapse collapse show"
+                             data-bs-parent="#ethioAccordion">
+                            <div class="accordion-body">
+                                EthioConnect is a networking platform that connects Ethiopian developers, designers, students, and companies.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq2"
+                                    aria-expanded="false"
+                                    aria-controls="faq2">
+                                Is EthioConnect free to use?
+                            </button>
+                        </h2>
+                        <div id="faq2"
+                             class="accordion-collapse collapse"
+                             data-bs-parent="#ethioAccordion">
+                            <div class="accordion-body">
+                                Yes. You can join for free, create a profile, network with others, and browse opportunities.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq3"
+                                    aria-expanded="false"
+                                    aria-controls="faq3">
+                                What cities are covered?
+                            </button>
+                        </h2>
+                        <div id="faq3"
+                             class="accordion-collapse collapse"
+                             data-bs-parent="#ethioAccordion">
+                            <div class="accordion-body">
+                                EthioConnect serves members across Addis Ababa, Adama, Hawassa, Bahir Dar, Mekelle, Dire Dawa, Jimma, Gondar, and many more.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq4"
+                                    aria-expanded="false"
+                                    aria-controls="faq4">
+                                How do I post a job?
+                            </button>
+                        </h2>
+                        <div id="faq4"
+                             class="accordion-collapse collapse"
+                             data-bs-parent="#ethioAccordion">
+                            <div class="accordion-body">
+                                Employers can create a company account and publish job openings from the dashboard.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq5"
+                                    aria-expanded="false"
+                                    aria-controls="faq5">
+                                How can I contact support?
+                            </button>
+                        </h2>
+                        <div id="faq5"
+                             class="accordion-collapse collapse"
+                             data-bs-parent="#ethioAccordion">
+                            <div class="accordion-body">
+                                You can contact our support team through the Contact section or email support@ethioconnect.com.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-2">Get In Touch</h2>
+        <p class="text-muted text-center mb-5">Reach out to us for membership, jobs, or partnership</p>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+
+                <form>
+                    <!-- Full Name -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <!-- City -->
+                    <div class="mb-3">
+                        <label for="city" class="form-label">City</label>
+                        <select class="form-select" id="city" name="city" required>
+                            <option value="">Select a city...</option>
+                            <option value="Addis Ababa">Addis Ababa</option>
+                            <option value="Adama">Adama</option>
+                            <option value="Hawassa">Hawassa</option>
+                            <option value="Bahir Dar">Bahir Dar</option>
+                            <option value="Dire Dawa">Dire Dawa</option>
+                            <option value="Mekelle">Mekelle</option>
+                            <option value="Jimma">Jimma</option>
+                            <option value="Gondar">Gondar</option>
+                        </select>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <select class="form-select" id="subject" name="subject" required>
+                            <option value="Join the Network">Join the Network</option>
+                            <option value="Report an Issue">Report an Issue</option>
+                            <option value="Partnership">Partnership</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <!-- Button -->
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+
+                <p class="text-center text-muted small mt-4">
+                    We respond to all messages within 24 hours.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- BRAND -->
+            <div class="col-12 col-lg-4">
+                <h4 class="fw-bold text-success">🇪🇹 EthioConnect</h4>
+                <p class="text-muted mt-3">
+                    Ethiopia’s fastest growing tech network connecting developers, designers, and innovators.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-12 col-lg-4">
+                <h5 class="fw-semibold mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#home" class="footer-link">Home</a></li>
+                    <li><a href="#features" class="footer-link">Features</a></li>
+                    <li><a href="#team" class="footer-link">Team</a></li>
+                    <li><a href="#pricing" class="footer-link">Pricing</a></li>
+                    <li><a href="#contact" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="col-12 col-lg-4">
+                <h5 class="fw-semibold mb-3">Connect</h5>
+                <div class="d-flex flex-column gap-2">
+                    <a href="#" class="social-link"><i class="bi bi-globe me-2"></i>Website</a>
+                    <a href="#" class="social-link"><i class="bi bi-twitter-x me-2"></i>Twitter / X</a>
+                    <a href="#" class="social-link"><i class="bi bi-linkedin me-2"></i>LinkedIn</a>
+                    <a href="#" class="social-link"><i class="bi bi-github me-2"></i>GitHub</a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-light my-4 opacity-10">
+
+        <div class="text-center text-muted small">
+            © 2026 EthioConnect. Built with Bootstrap 5.
+        </div>
+    </div>
+</footer>
+
+<!-- DARK MODE SCRIPT -->
+<script>
+    const toggleBtn = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+
+    // Load saved theme
+    if (localStorage.getItem("theme") === "dark") {
+        htmlEl.setAttribute("data-bs-theme", "dark");
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill me-1"></i> Light Mode';
+    } else {
+        htmlEl.setAttribute("data-bs-theme", "light");
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill me-1"></i> Dark Mode';
+    }
+
+    // Toggle theme
+    toggleBtn.addEventListener("click", () => {
+        if (htmlEl.getAttribute("data-bs-theme") === "dark") {
+            htmlEl.setAttribute("data-bs-theme", "light");
+            localStorage.setItem("theme", "light");
+            toggleBtn.innerHTML = '<i class="bi bi-moon-fill me-1"></i> Dark Mode';
+        } else {
+            htmlEl.setAttribute("data-bs-theme", "dark");
+            localStorage.setItem("theme", "dark");
+            toggleBtn.innerHTML = '<i class="bi bi-sun-fill me-1"></i> Light Mode';
+        }
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

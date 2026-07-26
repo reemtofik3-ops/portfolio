@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business License Form</title>
+    <link rel="stylesheet" href="code7.css">
+</head>
+<body>
+
+    <form class="license-form">
+
+        <header class="license-header">
+            <aside class="logo-1">
+                <figure class="logo-box">
+                    <img src="images/AA-mayor-logo.jfif" alt="Logo">
+                </figure>
+            </aside>
+            <h3>
+                 አዲስ አበባ ከተማ አስተዳደር ንግድ ቢሮ
+                 <span>Addis Ababa City Administration Trade Bureau</span>
+            </h3>
+            <aside class="logo-2">
+                <figure class="logo-box">
+                    <img src="images/AATB.jfif" alt="Logo">
+                </figure>
+            </aside>
+        </header>
+
+        <section class="license-info-section">
+
+            <aside class="photo-section">
+                <figure class="photo-box">
+                    <figcaption>Photo</figcaption>
+                </figure>
+
+                <input type="file" accept=".png, .jpg, .jpeg" required>
+            </aside>
+
+            <section class="license-info">
+
+                <div class="form-row">
+                    <label>የግብር ከፋይ መለያ ቁ. /TIN</label>
+                    <input type="number" required>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        የንግድ ምዝገባ ቂ
+                        <span>Principal Registration No.</span>
+                    </label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        የቀድሞው ንግድ ፈቃድ ቂጥር
+                        <span>Previous License No.</span>
+                    </label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        የንግድ ሥራ ፈቃድ ቂጥር
+                        <span>Business License No.</span>
+                    </label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        ቀድሞ ተሰጠበት ቀን
+                        <span>Date of Issuance</span>
+                    </label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        የተሰጠበት ቀን
+                        <span>Date of Issuance</span>
+                    </label>
+                    <input type="date" required>
+                </div>
+
+            </section>
+
+        </section>
+
+        <section class="license-title">
+            <h3>የንግድ ፈቃድ</h3>
+            <h3>Business License</h3>
+        </section>
+        <section class="license-subtitle">
+            <h4>በንግድ ምዝገባና ፈቃድ አዋጅ ቁጥር 980/2008 <br> መሰረት ተሰጠ</h4>
+            <h4>Issued Under Commercial Registration and Business <br> license proc.No 980/2016</h4>
+        </section>
+
+        <main class="main">
+
+            <section class="owner-info">
+                <!-- Owner / Company fields -->
+                <div class="form-row">
+                    <div class="amharic">
+                        <label>1. የባለቤት/ድርጅት ስም</label>
+                        <input type="text" name="owner_am" required>
+                    </div>
+                
+                    <div class="english">
+                        <label>1. Owner/Company Name</label>
+                        <input type="text" name="owner_en" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="amharic">
+                        <label>2. ዜግነት</label>
+                        <input type="text" name="nationality_am" required>
+                    </div>
+                    <div class="english">
+                        <label>2. Nationality</label>
+                        <input type="text" name="nationality_en" required>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="business-info">
+                <!-- Field of business -->
+                
+                <div class="form-row">
+                    <div class="amharic">
+                        <label>3. የንግድ ስም</label>
+                        <input type="text" name="trade_am" required>
+                    </div>
+                    <div class="english">
+                        <label>3. Trade Name</label>
+                        <input type="text" name="business_name_en" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="amharic">
+                        <label>4. ሥራ አስኪያጅ ስም</label>
+                        <input type="text" name="manager_name_am" required>
+                    </div>
+                    <div class="english">
+                        <label>4. General Manager Name</label>
+                        <input type="text" name="manager_name_en" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="amharic">
+                        <label>5. የንግድ ድርጅቱ አድራሻ</label>
+                        <div class="address-row">
+                            <div class="column">
+                                <div class="field">
+                                    <label>ክልል</label>
+                                    <input type="text" name="business_address_am" required>
+                                </div>
+                                <div class="field">
+                                    <label>ወረዳ</label>
+                                    <input type="number" name="business_address_am" required>
+                                </div>
+                                <div class="field">
+                                    <label>ቤት ቁጥር</label>
+                                    <input type="text" name="business_address_am" required>
+                                </div>
+                                <div class="field">
+                                    <label>ፋክስ</label>
+                                    <input type="text" name="business_address_am" required>
+                                </div>  
+                            </div>
+                            <div class="column">
+                                <div class="field">
+                                    <label>ዞን/ክፍለ ከተማ</label>
+                                    <input type="text" name="business_address_am" required>
+                                </div>
+                                <div class="field">
+                                    <label>ቀበሌ</label>
+                                    <input type="number" name="business_address_am" required>
+                                </div>
+                                <div class="field">
+                                    <label>ስልክ ቁጥር</label>
+                                    <input type="tel" name="business_address_am" required>
+                                </div>
+                                <div class="field">
+                                    <label>ኢሜይል</label>
+                                    <input type="email" name="business_address_am" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="english">
+                        <label>5. Business Address</label>
+                        <div class="address-row">
+                            <div class="column">
+                                <div class="field">
+                                    <label>Region</label>
+                                    <input type="text" name="business_address_en" required>
+                                </div>
+                                <div class="field">
+                                    <label>Woreda</label>
+                                    <input type="number" name="business_address_en" required>
+                                </div>
+                                <div class="field">
+                                    <label>House No</label>
+                                    <input type="text" name="business_address_en" required>
+                                </div>
+                                <div class="field">
+                                    <label>Fax</label>
+                                    <input type="text" name="business_address_en" required>
+                                </div>
+                            </div>
+
+                            <div class="column">
+                                <div class="field">
+                                    <label>Zone/Sub-city</label>
+                                    <input type="text" name="business_address_en" required>
+                                </div>
+                                <div class="field">
+                                    <label>Qebele</label>
+                                    <input type="number" name="business_address_en" required>
+                                </div>
+                                <div class="field">
+                                    <label>Phone Number</label>
+                                    <input type="tel" name="business_address_en" required>
+                                </div>
+                                <div class="field">
+                                    <label>Email</label>
+                                    <input type="email" name="business_address_en" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="amharic">
+                        <p>6. የንግድ ሥራ ዓይነት</p>
+                        <textarea rows="3" cols="30" name="field_of_business_am" required></textarea><hr>
+                    </div>
+                    <div class="english">
+                        <p>6. Field of Business</p>
+                        <textarea rows="3" cols="30" name="field_of_business_en" required></textarea><hr>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="amharic">
+                        <label>7. ካፒታል በኢት ብር</label>
+                        <input type="number" name="capital_am" required> 
+                        <div class="date-info">
+                            <label>ይህ የንግድ ፈቃድ ዛሬ</label>
+                            <input type="date" placeholder="Date" required>
+                            <label>በ</label>
+                            <input type="text" placeholder="Region" required>
+                        </div>   
+                    </div>
+                    <div class="english">
+                        <label>7. Capital in ETB</label>
+                        <input type="number" name="capital_en" required>
+                        <div class="date-info">
+                            <label>This Business license was issued in</label>
+                            <input type="text" placeholder="Region" required>
+                            <label>this day</label>
+                            <input type="date" required>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+
+            <section class="official-info">
+                <div class="official">
+                    <label>የኃላፊ ስም/Name of Official</label>
+                    <input type="text" required>
+                </div>
+                <div class="signature">
+                    <label>ፊርማ/Signature</label>
+                    <input type="text" required>
+                </div>
+            </section>
+
+            <section class="notes">
+<pre>
+    ማሳስቢያ   1. ይህ የንግድ ፍቃድ በዓዋጅ ፈቃድ ቁጥር 980/2008 መሠረት እንደ የበጀት ዓመቱ በአዋጅ በተቀመጠው መሰረት መታደስ አለበት። 
+    N.B.           This License Shall be renewed in accordance with Proclamation No. 980/2008 as per the fiscal year.
+
+                      2. ይU የንግድ ፈቃድ የምስክር ወረቀት በዋስትና ወይም በእዳ ሊያዝ አይችልም። 
+                  The holder of this License is forbidden for surety ship or debt.
+</pre>
+            </section>
+
+            <button type="submit">Submit Form</button>
+
+        </footer>
+
+    </form>
+
+</body>
+</html>
