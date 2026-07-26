@@ -69,27 +69,27 @@
     <section class="profile-feed">
       
       <!-- Profile Intro Card -->
-      <article class="card intro-card" id="intro" style="padding: 40px; border: 1px solid var(--border-color);">
-        <div class="hero-container" style="display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap-reverse;">
+      <article class="card intro-card" id="intro">
+        <div class="hero-container">
           
           <!-- Hero Text Details -->
-          <div class="hero-text-details" style="flex: 1; min-width: 280px;">
-            <h1 class="profile-name" style="font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: var(--text-main);">
-              Hi, I'm <span style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reem Tofik</span> 👋
+          <div class="hero-text-details">
+            <h1 class="profile-name">
+              Hi, I'm <span class="profile-name-gradient">Reem Tofik</span> 👋
             </h1>
-            <p class="profile-headline" style="font-size: 1.3rem; font-weight: 600; color: var(--text-main); margin-bottom: 16px;">
+            <p class="profile-headline">
               Software Engineering Student (2nd Year) at HiLCoE
             </p>
-            <p class="profile-description" style="font-size: 1rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+            <p class="profile-description">
               Constructing responsive, high-performance web applications and designing automated AI system pipelines. Specializing in C++, Python, Java, JavaScript, and UI graphics design.
             </p>
             
-            <p class="profile-meta" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 24px;">
-              <span class="profile-location" id="profile-location"><i class="fa-solid fa-location-dot" style="color: var(--accent-emerald); margin-right: 6px;"></i>Addis Ababa, Ethiopia</span> &bull; 
-              <button class="contact-link btn-contact-trigger" id="contact-info-link" style="color: var(--accent-emerald); font-weight: 700;">Contact info</button>
+            <p class="profile-meta">
+              <span class="profile-location" id="profile-location"><i class="fa-solid fa-location-dot"></i> Addis Ababa, Ethiopia</span> &bull; 
+              <button class="contact-link btn-contact-trigger" id="contact-info-link">Contact info</button>
             </p>
             
-            <div class="intro-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <div class="intro-actions">
               <button class="btn btn-primary" id="btn-connect">
                 <i class="fa-solid fa-user-plus"></i> Connect
               </button>
@@ -103,11 +103,9 @@
           </div>
 
           <!-- Hero Avatar -->
-          <div class="hero-avatar-wrapper" style="flex-shrink: 0; margin: 0 auto;">
-            <div class="hero-avatar-border" style="width: 160px; height: 160px; border-radius: 50%; padding: 4px; background: var(--accent-gradient); box-shadow: var(--glow-shadow);">
-              <div class="profile-avatar-placeholder" style="width: 100%; height: 100%; border-radius: 50%; background-color: var(--bg-secondary); color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 3.5rem; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
-                RT
-              </div>
+          <div class="hero-avatar-wrapper">
+            <div class="hero-avatar-border">
+              <div class="profile-avatar-placeholder">RT</div>
             </div>
           </div>
           
@@ -401,18 +399,18 @@
       <!-- Languages Section -->
       <article class="card section-card" id="languages">
         <h2 class="section-title">Languages</h2>
-        <div class="languages-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 10px;">
-          <div class="language-card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm);">
-            <span style="font-weight: 700; font-size: 1rem; color: var(--text-main);">English</span>
-            <span style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">Fluent / Bilingual Proficiency</span>
+        <div class="languages-grid">
+          <div class="language-card">
+            <span class="language-name">English</span>
+            <span class="language-proficiency">Fluent / Bilingual Proficiency</span>
           </div>
-          <div class="language-card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm);">
-            <span style="font-weight: 700; font-size: 1rem; color: var(--text-main);">Amharic</span>
-            <span style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">Native / Bilingual Proficiency</span>
+          <div class="language-card">
+            <span class="language-name">Amharic</span>
+            <span class="language-proficiency">Native / Bilingual Proficiency</span>
           </div>
-          <div class="language-card" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm);">
-            <span style="font-weight: 700; font-size: 1rem; color: var(--text-main);">Arabic</span>
-            <span style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;">Native / Bilingual Proficiency</span>
+          <div class="language-card">
+            <span class="language-name">Arabic</span>
+            <span class="language-proficiency">Conversational Proficiency</span>
           </div>
         </div>
       </article>
