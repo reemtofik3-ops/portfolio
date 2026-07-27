@@ -2,24 +2,24 @@
    DESIGN SYSTEM & VARIABLES
    ========================================== */
 :root {
-  /* Color Palette - Bright/Light Mode (Default) */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-card-solid: #ffffff;
-  --border-color: rgba(15, 23, 42, 0.08);
-  --border-hover: rgba(255, 107, 107, 0.5);
+  /* Color Palette - Obsidian Black & Sunset Coral (Default Dark Mode) */
+  --bg-primary: #050505;
+  --bg-secondary: #0d0d0d;
+  --bg-card: rgba(18, 18, 18, 0.75);
+  --bg-card-solid: #121212;
+  --border-color: rgba(255, 107, 107, 0.12);
+  --border-hover: rgba(255, 107, 107, 0.6);
   
   /* Text Colors */
-  --text-main: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-main: #f8fafc;
+  --text-secondary: #a3a3a3;
+  --text-muted: #666666;
   
   /* Accents - Lively Sunset Coral & Golden Amber */
   --accent-emerald: #ff6b6b; /* Sunset Coral */
   --accent-mint: #ff9f43;    /* Golden Amber */
   --accent-teal: #fd79a8;    /* Rose Pink */
-  --accent-glow: rgba(255, 107, 107, 0.1);
+  --accent-glow: rgba(255, 107, 107, 0.25);
   --accent-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff9f43 100%);
   --accent-gradient-hover: linear-gradient(135deg, #ff5252 0%, #ff8f1f 100%);
   
@@ -27,8 +27,8 @@
   --border-radius-sm: 8px;
   --border-radius-md: 12px;
   --border-radius-lg: 20px;
-  --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-  --glow-shadow: 0 0 20px rgba(255, 107, 107, 0.15);
+  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+  --glow-shadow: 0 0 25px rgba(255, 107, 107, 0.25);
   
   /* Transitions */
   --transition-fast: 0.2s ease;
@@ -37,72 +37,68 @@
 }
 
 /* ==========================================
-   DARK THEME OVERRIDES (TOGGLE)
+   LIGHT THEME OVERRIDES (TOGGLE)
    ========================================== */
-body.dark-theme {
-  --bg-primary: #050505;
-  --bg-secondary: #0d0d0d;
-  --bg-card: rgba(18, 18, 18, 0.75);
-  --bg-card-solid: #121212;
-  --border-color: rgba(255, 107, 107, 0.12);
-  --border-hover: rgba(255, 107, 107, 0.6);
+body.light-theme {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-solid: #ffffff;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --border-hover: rgba(255, 107, 107, 0.5);
   
-  --text-main: #f8fafc;
-  --text-secondary: #a3a3a3;
-  --text-muted: #666666;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
   
   --accent-emerald: #ff6b6b;
   --accent-mint: #ff9f43;
   --accent-teal: #fd79a8;
-  --accent-glow: rgba(255, 107, 107, 0.25);
+  --accent-glow: rgba(255, 107, 107, 0.1);
   
-  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
-  --glow-shadow: 0 0 25px rgba(255, 107, 107, 0.25);
+  --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+  --glow-shadow: 0 0 20px rgba(255, 107, 107, 0.15);
 }
 
-body.dark-theme::before {
-  background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, rgba(0,0,0,0) 70%);
+body.light-theme::before {
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.04) 0%, rgba(0,0,0,0) 70%);
 }
 
-body.dark-theme::after {
-  background: radial-gradient(circle, rgba(255, 159, 67, 0.05) 0%, rgba(0,0,0,0) 70%);
+body.light-theme::after {
+  background: radial-gradient(circle, rgba(255, 159, 67, 0.02) 0%, rgba(0,0,0,0) 70%);
 }
 
-body.dark-theme .floating-dock {
-  background-color: rgba(15, 23, 42, 0.4);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--glow-shadow);
+body.light-theme .floating-dock {
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), var(--glow-shadow);
 }
 
-body.dark-theme .dock-item {
-  background-color: rgba(255, 255, 255, 0.03);
+body.light-theme .dock-item {
+  background-color: rgba(15, 23, 42, 0.03);
   color: var(--text-secondary);
 }
 
-body.dark-theme .dock-item:hover {
+body.light-theme .dock-item:hover {
   background-color: var(--accent-emerald);
   border-color: var(--accent-emerald);
-  color: var(--bg-primary);
+  color: #ffffff;
   box-shadow: 0 0 15px var(--accent-emerald);
 }
 
-body.dark-theme .project-icon-placeholder {
-  background: radial-gradient(circle, rgba(22, 28, 45, 0.8) 0%, rgba(9, 13, 19, 0.95) 100%);
+body.light-theme .project-icon-placeholder {
+  background: radial-gradient(circle, rgba(241, 245, 249, 0.8) 0%, rgba(226, 232, 240, 0.95) 100%);
 }
 
-body.dark-theme .profile-banner-css {
-  background: linear-gradient(135deg, #050505 0%, #1c0e0e 50%, #240606 100%);
+body.light-theme .chat-body {
+  background-color: rgba(241, 245, 249, 0.5);
 }
 
-body.dark-theme .chat-body {
-  background-color: rgba(0, 0, 0, 0.15);
-}
-
-body.dark-theme .chat-message.received {
+body.light-theme .chat-message.received {
   background-color: var(--bg-card-solid);
 }
 
-body.dark-theme .modal-overlay {
-  background-color: rgba(0, 0, 0, 0.7);
+body.light-theme .modal-overlay {
+  background-color: rgba(15, 23, 42, 0.4);
 }
 
 
@@ -140,7 +136,7 @@ body::before {
   width: 600px;
   height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(57, 255, 20, 0.09) 0%, rgba(0,0,0,0) 70%);
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, rgba(0,0,0,0) 70%);
   z-index: -1;
   pointer-events: none;
 }
@@ -153,7 +149,7 @@ body::after {
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 255, 102, 0.07) 0%, rgba(0,0,0,0) 70%);
+  background: radial-gradient(circle, rgba(255, 159, 67, 0.05) 0%, rgba(0,0,0,0) 70%);
   z-index: -1;
   pointer-events: none;
 }
@@ -687,7 +683,7 @@ button, input, textarea {
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, rgba(241, 245, 249, 0.8) 0%, rgba(226, 232, 240, 0.95) 100%);
+  background: radial-gradient(circle, rgba(22, 28, 45, 0.8) 0%, rgba(9, 13, 19, 0.95) 100%);
   transition: transform var(--transition-normal);
 }
 
@@ -1117,7 +1113,7 @@ button, input, textarea {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(15, 23, 42, 0.4);
+  background-color: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(8px);
   z-index: 2000;
   display: flex;
@@ -1324,7 +1320,7 @@ button, input, textarea {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background-color: rgba(241, 245, 249, 0.5);
+  background-color: rgba(0, 0, 0, 0.15);
 }
 
 .chat-message {
@@ -1414,13 +1410,13 @@ button, input, textarea {
   left: 50%;
   transform: translateX(-50%);
   z-index: 999;
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(15, 23, 42, 0.4);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-color);
   padding: 10px 16px;
   border-radius: 9999px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), var(--glow-shadow);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--glow-shadow);
   transition: transform var(--transition-normal), opacity var(--transition-normal);
 }
 
@@ -1434,7 +1430,7 @@ button, input, textarea {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: rgba(15, 23, 42, 0.03);
+  background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   display: flex;
@@ -1450,7 +1446,7 @@ button, input, textarea {
   transform: translateY(-4px) scale(1.1);
   background-color: var(--accent-emerald);
   border-color: var(--accent-emerald);
-  color: #ffffff;
+  color: var(--bg-primary);
   box-shadow: 0 0 15px var(--accent-emerald);
 }
 
@@ -1737,5 +1733,18 @@ button, input, textarea {
     width: 36px;
     height: 36px;
     font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skill-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .btn-endorse {
+    width: 100%;
+    justify-content: center;
   }
 }

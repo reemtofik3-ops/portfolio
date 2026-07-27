@@ -6,15 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const navThemeIcon = document.getElementById('nav-theme-icon');
   const dockThemeIcon = document.getElementById('dock-theme-icon');
 
-  // Load theme from localStorage (default to 'light')
-  const currentTheme = localStorage.getItem('theme') || 'light';
-  if (currentTheme === 'dark') {
-    document.body.classList.add('dark-theme');
+  // Load theme from localStorage (default to 'dark')
+  // One-time reset to force the new default Dark Mode for returning visitors
+  if (localStorage.getItem('theme_reset_dark') !== 'true') {
+    localStorage.setItem('theme', 'dark');
+    localStorage.setItem('theme_reset_dark', 'true');
+  }
+
+  // Load theme from localStorage (default to 'dark')
+  const currentTheme = localStorage.getItem('theme') || 'dark';
+  if (currentTheme === 'light') {
+    document.body.classList.add('light-theme');
     updateThemeIcons(true);
   }
 
-  function updateThemeIcons(isDark) {
-    if (isDark) {
+  function updateThemeIcons(isLight) {
+    if (isLight) {
       if (navThemeIcon) {
         navThemeIcon.className = 'fa-solid fa-sun nav-item-icon';
       }
@@ -22,10 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
         dockThemeIcon.className = 'fa-solid fa-sun';
       }
       if (navThemeToggle) {
-        navThemeToggle.title = 'Switch to Light Mode';
+        navThemeToggle.title = 'Switch to Dark Mode';
       }
       if (dockThemeToggle) {
-        dockThemeToggle.title = 'Switch to Light Mode';
+        dockThemeToggle.title = 'Switch to Dark Mode';
       }
     } else {
       if (navThemeIcon) {
@@ -35,19 +42,19 @@ document.addEventListener('DOMContentLoaded', () => {
         dockThemeIcon.className = 'fa-solid fa-moon';
       }
       if (navThemeToggle) {
-        navThemeToggle.title = 'Switch to Dark Mode';
+        navThemeToggle.title = 'Switch to Light Mode';
       }
       if (dockThemeToggle) {
-        dockThemeToggle.title = 'Switch to Dark Mode';
+        dockThemeToggle.title = 'Switch to Light Mode';
       }
     }
   }
 
   function toggleTheme() {
-    const isDarkNow = document.body.classList.toggle('dark-theme');
-    localStorage.setItem('theme', isDarkNow ? 'dark' : 'light');
-    updateThemeIcons(isDarkNow);
-    createNotification(`Switched to ${isDarkNow ? 'Dark' : 'Light'} Mode!`);
+    const isLightNow = document.body.classList.toggle('light-theme');
+    localStorage.setItem('theme', isLightNow ? 'light' : 'dark');
+    updateThemeIcons(isLightNow);
+    createNotification(`Switched to ${isLightNow ? 'Light' : 'Dark'} Mode!`);
   }
 
   if (navThemeToggle) {
@@ -157,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
-  // SKILL ENDORSEMENTS
+  // SKILL RECOMMENDATIONS
   // ==========================================
   const endorseButtons = document.querySelectorAll('.btn-endorse');
 
@@ -170,26 +177,26 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (isEndorsed) {
       btn.classList.add('endorsed');
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Endorsed</span>';
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Recommended</span>';
     }
 
     btn.addEventListener('click', () => {
       const currentlyEndorsed = btn.classList.contains('endorsed');
       
       if (!currentlyEndorsed) {
-        // Endorse
+        // Recommend
         btn.classList.add('endorsed');
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Endorsed</span>';
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Recommended</span>';
         currentCount += 1;
-        counterSpan.textContent = `${currentCount} endorsements`;
+        counterSpan.textContent = `${currentCount} recommendations`;
         localStorage.setItem(`endorsed_${skillKey}`, 'true');
-        createNotification(`You endorsed Reem Tofik for this skill!`);
+        createNotification(`You recommended Reem Tofik for this skill!`);
       } else {
-        // Un-endorse
+        // Un-recommend
         btn.classList.remove('endorsed');
-        btn.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> <span>Endorse</span>';
+        btn.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> <span>Recommend</span>';
         currentCount -= 1;
-        counterSpan.textContent = `${currentCount} endorsements`;
+        counterSpan.textContent = `${currentCount} recommendations`;
         localStorage.setItem(`endorsed_${skillKey}`, 'false');
       }
     });
