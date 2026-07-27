@@ -172,8 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
   endorseButtons.forEach(btn => {
     const skillKey = btn.getAttribute('data-skill');
     const isEndorsed = localStorage.getItem(`endorsed_${skillKey}`) === 'true';
-    const counterSpan = btn.parentElement.querySelector('.endorsement-counter');
-    let currentCount = parseInt(counterSpan.textContent);
     
     if (isEndorsed) {
       btn.classList.add('endorsed');
@@ -187,16 +185,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Recommend
         btn.classList.add('endorsed');
         btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Recommended</span>';
-        currentCount += 1;
-        counterSpan.textContent = `${currentCount} recommendations`;
         localStorage.setItem(`endorsed_${skillKey}`, 'true');
         createNotification(`You recommended Reem Tofik for this skill!`);
       } else {
         // Un-recommend
         btn.classList.remove('endorsed');
         btn.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> <span>Recommend</span>';
-        currentCount -= 1;
-        counterSpan.textContent = `${currentCount} recommendations`;
         localStorage.setItem(`endorsed_${skillKey}`, 'false');
       }
     });
